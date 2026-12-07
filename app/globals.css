@@ -547,3 +547,29 @@ cite{font-weight:700;font-style:normal}
 .pager .pg[aria-current=page]{background:#00A3E8;border-color:#00A3E8;color:#fff}
 .pager .pg.next{background:#00A3E8;border-color:#00A3E8;color:#fff}
 .pager .pg.next:hover{background:#0087c2;color:#fff}
+
+/* ===== round 14: mobile fixes ===== */
+html,body{overflow-x:clip}
+
+/* 1. Why choose us: image was right-aligned with a big gap on mobile */
+@media(max-width:860px){
+  .band.dark .wrap.why{gap:1.25rem}
+  .why img{max-height:230px;width:auto;max-width:80%;margin:0 auto;display:block;object-position:center}
+}
+
+/* 2. Our Products list: full width on mobile (desktop 2-column rule was overriding it) */
+@media(max-width:900px){
+  .shop{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .shop-list{width:100%}
+}
+
+/* 3. Article page: the nowrap TOC chips stretched the grid and zoomed the whole page out */
+.art-layout>*{min-width:0}
+@media(max-width:960px){
+  .art-layout{grid-template-columns:minmax(0,1fr)}
+  .toc{max-width:100%}
+  .toc ol{max-width:100%;-webkit-overflow-scrolling:touch}
+  .art-body,.art-layout article{max-width:100%;overflow-wrap:anywhere}
+  .art-body img,.art-layout article img,.art-layout article table{max-width:100%}
+  .share a,.share button{flex:0 0 auto}
+}
